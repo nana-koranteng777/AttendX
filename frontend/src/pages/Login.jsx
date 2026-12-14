@@ -34,7 +34,7 @@ export default function Login() {
   };
 
   return (
-    <MobileShell>
+    <MobileShell showStatusBar={false}>
       <AuthHeader eyebrow={`${role.toUpperCase()} ACCESS`} title="Welcome back" />
       <section className="auth-body">
         <p className="muted-copy form-intro">Sign in with your university account.</p>
