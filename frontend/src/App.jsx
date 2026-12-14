@@ -9,7 +9,7 @@ function App() {
   const [requestLoading, setRequestLoading] = useState(false);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setInitialLoading(false), 900);
+    const timer = window.setTimeout(() => setInitialLoading(false), 1600);
     return () => window.clearTimeout(timer);
   }, []);
 
