@@ -1,7 +1,12 @@
 import axios from 'axios';
 
+const configuredApiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const apiUrl = (/^https?:\/\//i.test(configuredApiUrl)
+  ? configuredApiUrl
+  : `https://${configuredApiUrl}`).replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:5000/api',
+  baseURL: apiUrl.endsWith('/api') ? apiUrl : `${apiUrl}/api`,
   headers: {
     'Content-Type': 'application/json',
   },

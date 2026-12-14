@@ -53,6 +53,18 @@ npm install
 npm run dev
 ```
 
+## Deploy to Render
+
+The root `render.yaml` Blueprint creates a public API web service and a static frontend. To deploy:
+
+1. Push this repository, including `render.yaml`, to GitHub.
+2. In Render, choose **New → Blueprint**, connect the GitHub repository, and apply the Blueprint.
+3. Wait for both `attendx-api` and `attendx-web` to finish deploying. Open the `attendx-web` URL to use the app.
+
+The Blueprint connects the frontend to the API and configures the API to accept requests from `https://attendx-web.onrender.com`. If Render assigns a different frontend URL, update the API service's `CLIENT_URL` environment variable to that exact URL and redeploy the API.
+
+This is a demo deployment, not production hosting: the backend uses in-memory data, so registrations, courses, attendance, and sessions reset whenever the API restarts. The free API service may spin down after inactivity, so its first request can take a little while to respond. Do not enter real student information or credentials.
+
 ## API configuration
 
 - `frontend/.env`: `VITE_API_URL=http://localhost:5000/api`
