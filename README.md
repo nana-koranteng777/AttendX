@@ -1,157 +1,302 @@
 # AttendX
 
-AttendX is a local demonstration of a location-based student attendance management system for Academic City University.
+AttendX is a location-based student attendance management system designed for Academic City University. The application aims to make attendance management easier for both students and lecturers by replacing traditional attendance methods with a digital solution.
 
-## Technology
+Lecturers can create courses, manage attendance sessions, monitor student attendance and export attendance reports. Students can enrol in courses, check in to active classes using their device's location and view their attendance history.
 
-- React, Vite, JavaScript, Tailwind CSS, React Router, Axios, and Lucide React
-- Node.js, Express.js, CORS, and dotenv
-- In-memory JavaScript demonstration data (no database)
+## Live Application
 
-## Project structure
+AttendX is hosted on Render and can be accessed directly through the link below without installing any software or running the project locally.
 
-```text
-frontend/  React frontend (built and run with Vite)
-backend/   Node.js and Express REST API
-```
+[Launch AttendX](https://attendx-web-zpur.onrender.com)
 
-Vite is used only as the React frontend development and build tool.
+The application may take a little longer to load initially because the backend is hosted on Render's free service.
 
-**Demo limitations:** backend data (new registrations, lecturer-created courses, course enrollments, attendance sessions, and submissions) resets whenever the backend restarts. Demo passwords are stored as plain text in memory, and the token-based login is not production authentication. Do not use real student credentials or data. Browser GPS and server-side distance calculation are demonstration-only and can be spoofed; AttendX does not continuously track students.
+## Key Features
 
-## Run locally
+### Student Features
 
-From the project root, install dependencies once:
+- Register and sign in to a student account.
+- View and enrol in available courses.
+- View active attendance sessions.
+- Check in using device location.
+- Receive feedback on attendance status.
+- View personal attendance history.
 
-```powershell
-npm install
-```
+### Lecturer Features
 
-To run everything, type:
+- Create and manage courses.
+- Create, activate and close attendance sessions.
+- Set classroom locations, attendance windows and class duration.
+- Configure the permitted check-in radius.
+- Monitor student attendance.
+- Track present, late and absent students.
+- Filter and export attendance reports in CSV format.
 
-```powershell
-npm run dev
-```
+## Demo Accounts
 
-This starts the frontend and backend together. Open http://localhost:5173; the API is available at http://localhost:5000/api/health. Press Ctrl+C to stop both.
-
-The individual services can still be started separately when needed:
-
-### Frontend only
-
-```powershell
-Set-Location frontend
-npm install
-npm run dev
-```
-
-### Backend only
-
-```powershell
-Set-Location backend
-npm install
-npm run dev
-```
-
-## Deploy to Render
-
-The root `render.yaml` Blueprint creates a public API web service and a static frontend. To deploy:
-
-1. Push this repository, including `render.yaml`, to GitHub.
-2. In Render, choose **New → Blueprint**, connect the GitHub repository, and apply the Blueprint.
-3. Wait for both `attendx-api` and `attendx-web` to finish deploying. Open the `attendx-web` URL to use the app.
-
-The Blueprint connects the frontend to the API's public Render URL and configures the API to accept requests from `https://attendx-web-zpur.onrender.com`. If Render assigns a different frontend URL, update the API service's `CLIENT_URL` environment variable to that exact URL and redeploy the API.
-
-This is a demo deployment, not production hosting: the backend uses in-memory data, so registrations, courses, attendance, and sessions reset whenever the API restarts. The free API service may spin down after inactivity, so its first request can take a little while to respond. Do not enter real student information or credentials.
-
-## API configuration
-
-- `frontend/.env`: `VITE_API_URL=http://localhost:5000/api`
-- `backend/.env`: `PORT=5000` and `CLIENT_URL=http://localhost:5173`
-
-Copy the included `.env.example` files to `.env` if local configuration needs to be restored.
-
-## Demo sign-in accounts
+The following accounts are available for testing the application:
 
 | Role | Email | Password |
 |---|---|---|
-| Student | `ama.mensah@acity.edu.gh` | `Student1!` |
-| Lecturer | `maya.asante@acity.edu.gh` | `Lecturer1!` |
+| Student | ama.mensah@acity.edu.gh | Student1! |
+| Lecturer | maya.asante@acity.edu.gh | Lecturer1! |
 
-These are fictional sample accounts. The student demo ID is numeric (`10022300186`), and student registration accepts digits only for student IDs. The demo student is enrolled in CSC 301 and CSC 305, but not CSC 303; only active sessions for enrolled courses are shown on the student home page. Open an enrolled course to check in when its lecturer has an active session. Registration and attendance data are held only in server memory.
+The sample student is already enrolled in CSC 301 and CSC 305. To test the attendance process, sign in as a lecturer and activate a session for one of these courses before signing in as the student.
 
-## Courses and classrooms
+All demonstration accounts are fictional.
 
-Lecturers can add courses from **Courses → Add a course** by entering a unique course code and name. Newly created courses become available in students’ Courses tab, where students can add them to their own list.
+## How AttendX Works
 
-When activating each attendance session, the lecturer selects the classroom (U1–U3, L1–L12, Computer Lab 1–2, or A1–A3), enters that meeting’s class time, and sets the present check-in window and class duration. Both timers begin at activation: check-ins in the first window are marked present, and check-ins after it are marked late until the class duration ends. Lecturers can edit these settings while a session is active; edits do not restart its timer or change the location point captured at activation. Classroom labels are available, but verified coordinates for each room have not been supplied. The browser requests a one-time location reading; that point becomes the session center, and students must be within the configured radius of it. This demonstrates a session-centered radius, not surveyed room-level geofencing.
+1. A lecturer signs in and selects or creates a course.
+2. The lecturer creates an attendance session by selecting a classroom, setting the class duration, attendance window and permitted check-in radius.
+3. When the session is activated, the lecturer's device location is captured as the attendance reference point.
+4. Students enrolled in the course can view the active session and check in.
+5. The system compares the student's location with the session's reference point.
+6. If the student is within the permitted radius, their attendance is recorded based on the time of submission.
+7. The lecturer can monitor attendance and export records when needed.
 
-Lecturer reports can be filtered by course and an inclusive start/end date range. Choose the same date for both fields to report one day; leaving them blank includes all dates. The CSV contains one row per enrolled student per course, with attended/total sessions, present/late/absent counts, and attendance percentage. Late check-ins count as attended.
+## Attendance Classification
 
-## Google sign-in
+| Status | Description |
+|---|---|
+| Present | The student checks in within the specified attendance window. |
+| Late | The student checks in after the attendance window but before the class duration ends. |
+| Absent | The student does not successfully check in before the session ends. |
 
-Google sign-in for `acity.edu.gh` accounts is possible, but it requires an OAuth client configured for the application’s local and production origins and verified server-side ID tokens. No OAuth credentials or Google project were provided, so password sign-in remains in place and Google authentication is not enabled.
+Late check-ins are counted as attended sessions when calculating attendance percentages.
 
-## Verify
+## Location Verification
 
-```powershell
-# Backend API tests
-Set-Location backend
+AttendX uses the browser's Geolocation API to obtain the student's location when they attempt to check in.
+
+The backend uses the Haversine formula to calculate the distance between the student's location and the lecturer's recorded session location. Attendance is accepted only when the student is within the permitted radius and meets the other attendance requirements.
+
+The system also checks location accuracy and provides feedback when a location reading is unreliable.
+
+AttendX does not continuously track students. Location permission is requested when it is needed for attendance verification.
+
+## Technologies Used
+
+### Frontend
+
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
+- Axios
+- Lucide React
+
+### Backend
+
+- Node.js
+- Express.js
+- CORS
+- dotenv
+
+### Data Storage
+
+- In-memory JavaScript storage
+
+### Hosting and Version Control
+
+- Render
+- Git
+- GitHub
+
+## Project Structure
+
+AttendX/
+├── frontend/       # User interface
+├── backend/        # REST API and application logic
+├── render.yaml     # Render deployment configuration
+├── package.json    # Project-level configuration
+└── README.md       # Project documentation
+```
+
+The frontend handles user interaction, while the backend manages authentication, attendance sessions, location verification and attendance records.
+
+## Running the Project Locally
+
+Although AttendX is available online, developers can also run the application locally.
+
+### Prerequisites
+
+- Node.js
+- npm
+- Git
+
+### Installation
+
+Clone the repository and open the project folder in your preferred code editor.
+
+From the main project directory, install the required dependencies:
+
+```bash
+npm install
+```
+
+Start the frontend and backend together:
+
+```bash
+npm run dev
+```
+
+Once both services are running, they can be accessed at:
+
+- Frontend: http://localhost:5173
+- Backend health endpoint: http://localhost:5000/api/health
+
+Press `Ctrl+C` to stop both services.
+
+### Running the Frontend Separately
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Running the Backend Separately
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+## Environment Configuration
+
+The project includes example environment files that can be used to restore the local configuration.
+
+Frontend configuration:
+
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+Backend configuration:
+
+```env
+PORT=5000
+CLIENT_URL=http://localhost:5173
+```
+
+Copy the `.env.example` files into their respective `.env` files when necessary.
+
+## Deployment
+
+AttendX is deployed on Render using two services:
+
+- **attendx-web:** Hosts the React frontend.
+- **attendx-api:** Runs the Node.js and Express backend.
+
+The `render.yaml` file contains the configuration required to deploy both services.
+
+To deploy another instance of AttendX:
+
+1. Upload the project to a GitHub repository.
+2. Sign in to Render.
+3. Create a new Blueprint and connect the repository.
+4. Apply the configuration and wait for both services to deploy.
+5. Open the frontend's public URL.
+
+If the frontend URL changes, update the backend's `CLIENT_URL` environment variable to match the new address.
+
+## Human-Computer Interaction
+
+AttendX was developed as part of a Human-Computer Interaction (HCI) project, with particular attention to usability, accessibility and the overall user experience.
+
+The interface was designed around the following principles:
+
+- **Consistency:** Similar colours, buttons and layouts are used throughout the application.
+- **Visibility:** Important information, such as active sessions and attendance status, is clearly displayed.
+- **Feedback:** Users receive confirmation and error messages after performing actions.
+- **Error prevention:** The system prevents duplicate submissions, unauthorised check-ins and attendance submissions outside the permitted radius.
+- **Simplicity:** Students and lecturers have separate interfaces designed around their respective tasks.
+- **User control:** Lecturers can manage active sessions, while students can retry unsuccessful location verification attempts.
+
+## Usability Evaluation
+
+The usability evaluation focuses on how easily students and lecturers can complete their main tasks within AttendX.
+
+### Student Tasks
+
+- Sign in to the application.
+- Find an active attendance session.
+- Complete an attendance check-in.
+- Recover from location permission or accuracy errors.
+- View attendance history.
+
+### Lecturer Tasks
+
+- Sign in to the application.
+- Create a course.
+- Create and activate an attendance session.
+- Monitor student attendance.
+- Close an attendance session.
+- Export attendance records.
+
+The evaluation considers task completion, ease of navigation, error recovery, efficiency and user satisfaction.
+
+### Usability Improvements
+
+Several improvements have been introduced to make the application easier to use:
+
+- Clearer feedback when location accuracy is poor.
+- An option to refresh available attendance sessions.
+- Improved error messages and retry instructions.
+- Clear attendance status indicators.
+- Separate dashboards for students and lecturers.
+
+## Testing
+
+To run the backend API tests:
+
+```bash
+cd backend
 npm test
+```
 
-# Frontend production build
-Set-Location ..\frontend
+To verify that the frontend builds successfully:
+
+```bash
+cd frontend
 npm run build
 ```
 
-Students grant geolocation permission only when tapping the attendance check-in button. The backend rejects students who are not enrolled in the session’s course, and rejects student coordinates outside the lecturer-set session radius. A browser’s location can be spoofed, so this is not secure geofencing.
+## Current Limitations
 
-## HCI evaluation and usability testing
+AttendX is an academic prototype intended for demonstration and usability evaluation rather than production use.
 
-### How data and location are handled
+- The application currently uses in-memory storage instead of a permanent database.
+- Newly registered accounts, courses and attendance records are reset whenever the backend restarts.
+- Render's free backend service may become inactive when the application is not being used.
+- Authentication is designed for demonstration purposes and does not provide production-level security.
+- Location verification depends on the accuracy of the user's device and browser.
+- Browser location readings can be manipulated.
+- Classroom coordinates have not been independently verified.
+- Google sign-in is not currently available.
 
-- **Authentication data:** React stores the demo bearer token in `localStorage` under `attendx-token`. Axios adds the token to API requests through the request interceptor in `frontend/src/services/api.js`. Demo passwords are held only in backend memory and are not stored for use as a production authentication mechanism.
-- **Attendance input:** The student selects an active session and taps the check-in button. The browser requests `navigator.geolocation` only at that moment, using high accuracy, a 15-second timeout, and no cached position.
-- **Location shape:** The browser supplies latitude, longitude, and `coords.accuracy`. The frontend sends the reading to `/attendance/sessions/:sessionId/verify-location` and then to `/attendance/sessions/:sessionId/submit`.
-- **Server validation:** The backend validates latitude and longitude ranges, compares the reading with the session point using the Haversine formula, and accepts it only when the rounded great-circle distance is within the configured radius. Lecturer-created sessions also capture a one-time session point; the student never receives that point in active-session responses.
-- **Attendance status:** A submission within the session’s present window is `present`; later submissions are `late` until the configured class duration expires. The backend rejects duplicates and users who are not enrolled in the course.
-- **Data persistence:** All users, courses, sessions, submissions, and location results are demonstration data in backend memory. Restarting the backend resets the data.
+Users should not enter real student information, personal credentials or confidential academic records.
 
-### Improvements
+## Future Improvements
 
-1. **Location-quality feedback:** Browser readings now include accuracy, and the backend rejects readings with accuracy worse than 500 metres with an actionable retry message. This prevents students from submitting an obviously unreliable indoor/device reading without explaining why.
-2. **Session refresh recovery:** Students can refresh the active-session list directly instead of leaving or reloading the page. This reduces the chance of starting check-in with stale session information.
-3. **Runnable usability-test documentation:** The test plan below records task completion, time, error recovery, and subjective confidence for real users instead of relying on implementation assumptions. The application remains in the process of being updated with evidence from actual participants.
+Future versions of AttendX could include:
 
-### Usability testing with actual users
+- Permanent database storage.
+- Secure authentication and password encryption through appropriate password hashing.
+- Google sign-in using university email accounts.
+- Verified classroom coordinates.
+- Improved location verification and spoofing prevention.
+- Integration with existing university management systems.
+- More detailed attendance analytics and reporting.
 
-Status: **Participants and results have not been added yet.** Recruit representative students and lecturers and run the following tasks using the demo accounts or newly registered accounts.
+## About the Project
 
-| Participant | Role | Task completed | Time | Location error | Confidence 1–5 | Critical finding / change |
-|---|---|---|---:|---|---:|---|
-| Add participant ID | Student | Pending | Pending | Pending | Pending | Pending |
-| Add participant ID | Lecturer | Pending | Pending | Pending | Pending | Pending |
+AttendX was developed as an academic Human-Computer Interaction project at Academic City University.
 
-**Student tasks**
+The project demonstrates how location-based technology and user-centred design can be combined to improve the traditional student attendance process.
 
-1. Sign in and open an active course session.
-2. Read the radius information and start a check-in.
-3. Allow location access and complete a successful check-in.
-4. Deny location permission once, understand the error, then recover by enabling permission and retrying.
-5. Find the submitted attendance status in history.
-
-**Lecturer tasks**
-
-1. Sign in and create a session for an assigned course.
-2. Set the classroom, class time, present window, duration, and radius.
-3. Observe submissions and edit or close the session.
-4. Export/report attendance for the test date.
-
-**Metrics**
-
-- Task completion: count of participants who complete a task without facilitator help.
-- Efficiency: median time to complete check-in and session creation.
-- Error recovery: whether a participant can recover from permission denial or poor location accuracy.
-- Satisfaction: median confidence rating from 1 (very difficult) to 5 (very easy).
-- Qualitative result: observed confusion, wording, navigation, and the two strongest evidence-based improvements.
+**AttendX — Making attendance simpler, smarter and more accessible.**
