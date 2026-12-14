@@ -4,6 +4,7 @@ import api from '../services/api';
 import AppFrame from '../components/AppFrame';
 import FormField from '../components/FormField';
 import { ErrorState, LoadingState } from '../components/AsyncState';
+import SplashScreen from '../components/SplashScreen';
 
 const currentTime = () => {
   const now = new Date();
@@ -83,6 +84,7 @@ export default function CreateSession() {
 
   return (
     <AppFrame role="lecturer" title="Create session">
+      {saving && <SplashScreen label="Creating session..." />}
       {loading ? <LoadingState label="Loading courses..." /> : (
         <form className="portal-page portal-form" onSubmit={submit}>
           <p className="muted-copy">Set the room and class time for this meeting. Timers begin when you activate the session.</p>

@@ -4,6 +4,7 @@ import { CheckCircle2, LocateFixed, MapPin, RefreshCw } from 'lucide-react';
 import api from '../services/api';
 import AppFrame from '../components/AppFrame';
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState';
+import SplashScreen from '../components/SplashScreen';
 
 export default function StudentAttendance() {
   const [searchParams] = useSearchParams();
@@ -69,6 +70,7 @@ export default function StudentAttendance() {
 
   return (
     <AppFrame role="student" title="Check in to class">
+      {submitting && <SplashScreen label="Checking your location..." />}
       {loading ? <LoadingState label="Checking active attendance sessions..." />
         : error && !sessions.length ? <ErrorState message={error} onRetry={load} />
           : !sessions.length ? <EmptyState title="No active sessions" message="Your lecturer has not opened attendance yet." />
