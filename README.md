@@ -21,7 +21,23 @@ Vite is used only as the React frontend development and build tool.
 
 ## Run locally
 
-### Frontend
+From the project root, install dependencies once:
+
+```powershell
+npm install
+```
+
+To run everything, type:
+
+```powershell
+npm run dev
+```
+
+This starts the frontend and backend together. Open http://localhost:5173; the API is available at http://localhost:5000/api/health. Press Ctrl+C to stop both.
+
+The individual services can still be started separately when needed:
+
+### Frontend only
 
 ```powershell
 Set-Location frontend
@@ -29,17 +45,13 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173
-
-### Backend
+### Backend only
 
 ```powershell
 Set-Location backend
 npm install
 npm run dev
 ```
-
-Open the health endpoint at http://localhost:5000/api/health
 
 ## API configuration
 
