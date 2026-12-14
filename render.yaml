@@ -13,7 +13,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: CLIENT_URL
-        value: https://attendx-web.onrender.com
+        value: https://attendx-web-zpur.onrender.com
 
   - type: web
     name: attendx-web
