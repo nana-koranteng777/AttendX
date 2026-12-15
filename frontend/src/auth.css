@@ -1,5 +1,5 @@
 * { box-sizing: border-box; }
-:root { --school-red: #c52a32; --school-red-dark: #a91f27; --school-red-soft: #fef2f2; font-family: Inter, Arial, sans-serif; color: #172554; background: #eef2f7; }
+:root { --school-red: #c52a32; --school-red-dark: #a91f27; --school-red-soft: #fef2f2; --theme-main: #eef2f7; font-family: Inter, Arial, sans-serif; color: #172554; background: var(--theme-main); }
 body { margin: 0; min-width: 320px; }
 button, input { font: inherit; }
 .app-stage { min-height: 100vh; display: grid; place-items: center; background: #e9eef5; padding: 24px; }
@@ -32,7 +32,7 @@ button, input { font: inherit; }
 .text-button { height: 49px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; color: #2563eb; font-weight: 700; cursor: pointer; }.password-help { margin: 0; color: #64748b; font-size: 11px; }.registration-body { padding-top: 18px; }.reset-body { padding-top: 24px; }
 .home-indicator { height: 20px; flex: 0 0 20px; background: white; display: grid; place-items: start center; padding-top: 8px; }.home-indicator span { width: 120px; height: 4px; border-radius: 2px; background: #1e293b; }
 .placeholder-page { min-height: 100vh; display: grid; place-content: center; text-align: center; background: #f8fafc; }
-.splash-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 22px; background: #f8fafc; color: #64748b; }
+.splash-screen { position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 22px; background: var(--theme-main); color: #64748b; }
 .splash-logo-wrap { position: relative; display: grid; justify-items: center; }
 .splash-logo { width: 132px; height: 112px; object-fit: contain; animation: logo-bounce 850ms ease-in-out infinite alternate; }
 .splash-shadow { width: 82px; height: 12px; margin-top: 5px; border-radius: 50%; background: rgba(197, 42, 50, .18); animation: shadow-pulse 850ms ease-in-out infinite alternate; }
@@ -212,8 +212,9 @@ button, input { font: inherit; }
 
 :root[data-theme="dark"] {
   --school-red-soft: #3f1d20;
+  --theme-main: #0f172a;
   color: #e5e7eb;
-  background: #0f172a;
+  background: var(--theme-main);
   color-scheme: dark;
 }
 
